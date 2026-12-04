@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0
+
+First version, built for Space Engineers 2 4.0.0.3169.
+
+- Turns a welder block into a build and repair system that repairs, finishes and builds projected blocks.
+- Shows missing components and queues them on connected crafting machines.
+- Settings for every welder in the control panel, saved with the world and with blueprints.
+- Work area with its own size and position, which can be shown in the world.
+- Work, weld and search modes, and a priority list.
+- Grinds blocks in a chosen paint colour, and grids that are neutral, hostile or have no owner. Off by default.
+- Collects loose items and empties the welder into connected storage.
+- Several welders share the work.
