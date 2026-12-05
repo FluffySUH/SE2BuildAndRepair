@@ -5,10 +5,15 @@ using Avalonia.Media;
 
 namespace SE2BuildAndRepair;
 
+internal enum WelderState { Off, Stopped, Idle, Waiting, Working }
+
+/// <summary>The short version: the welder's name without its tag, what it is up to and how much there is to do.</summary>
+internal sealed record PanelNumbers(string Name, WelderState State, int Damaged = 0, int Projected = 0, int ToGrind = 0);
+
 /// <summary>What the control panel shows about a welder. Plain data, so any thread may build it.</summary>
-internal sealed record PanelView(bool On, WelderSettings Settings, StatusView Status, IReadOnlyList<(string Part, string Ordered)> Missing, bool CanOrder, string? Message)
+internal sealed record PanelView(PanelNumbers Numbers, bool On, WelderSettings Settings, StatusView Status, IReadOnlyList<(string Part, string Ordered)> Missing, bool CanOrder, string? Message)
 {
-    public bool SameStatusAs(PanelView other) => Status.SameAs(other.Status) && Missing.SequenceEqual(other.Missing)
+    public bool SameStatusAs(PanelView other) => Numbers == other.Numbers && Status.SameAs(other.Status) && Missing.SequenceEqual(other.Missing)
         && CanOrder == other.CanOrder && Message == other.Message;
 }
 
@@ -36,7 +41,6 @@ internal sealed class RepairPanel : StackPanel
     {
         _click = click;
         Spacing = 10;
-        Margin = new Thickness(0, 16, 10, 0);
         IsVisible = false;
     }
 

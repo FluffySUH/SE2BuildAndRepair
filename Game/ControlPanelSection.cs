@@ -24,7 +24,7 @@ internal static class ControlPanelSection
 
     private static FieldInfo? _inspected;
     private static volatile object? _selected; // a boxed EntityId, so it can be volatile
-    private static RepairPanel? _panel;        // UI thread only
+    private static RepairSection? _panel;        // UI thread only
 
     public static EntityId? Selected => _selected as EntityId?;
 
@@ -54,7 +54,7 @@ internal static class ControlPanelSection
             Log.Write("Control panel: the block settings list wasn't found, so the repair section is left out.");
             return;
         }
-        var panel = new RepairPanel(change =>
+        var panel = new RepairSection(change =>
         {
             if (Selected is { } block)
                 Clicks.Enqueue(new PanelClick(block, change));
@@ -77,7 +77,7 @@ internal static class ControlPanelSection
         };
     }
 
-    private static void Follow(BlockControlsScreen screen, RepairPanel panel)
+    private static void Follow(BlockControlsScreen screen, RepairSection panel)
     {
         EntityId? selected = screen.IsEffectivelyVisible && screen.DataContext is ControlPanelViewModel model
             && _inspected!.GetValue(model) is List<ControlPanelEntityViewModel> { Count: 1 } blocks ? blocks[0].Model.EntityId : null;

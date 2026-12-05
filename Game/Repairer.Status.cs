@@ -41,13 +41,16 @@ internal static partial class Repairer
         if (ToolOf(Resolve(server, block)) is not { } tool)
             return null;
         var (on, settings) = SettingsOf(tool);
+        string name = WelderSettings.NameWithoutTag((tool.Entity.TryGet<CubeBlockComponent>() as FunctionalBlockComponent)?.DisplayName.EvaluateText() ?? "");
+        var numbers = new PanelNumbers(name == "" ? "Welder" : name, WelderState.Off);
         if (!on)
-            return new PanelView(false, settings, new StatusView("Build and repair", ["Off. This is a normal welder."]), [], false, null);
+            return new PanelView(numbers, false, settings, new StatusView("Build and repair", ["Off. This is a normal welder."]), [], false, null);
         var (status, unit) = StatusOf(tool, settings);
         if (unit == null)
-            return new PanelView(true, settings, status, [], false, null);
+            return new PanelView(numbers with { State = WelderState.Stopped }, true, settings, status, [], false, null);
         var missing = MissingParts(server, unit);
-        return new PanelView(true, settings, status,
+        var state = unit.Active.Count > 0 ? WelderState.Working : unit.Damaged + unit.Projected + unit.ToGrind > 0 ? WelderState.Waiting : WelderState.Idle;
+        return new PanelView(new PanelNumbers(numbers.Name, state, unit.Damaged, unit.Projected, unit.ToGrind), true, settings, status,
             missing.Select(m => (Supply.Text(m.Item, m.Missing), m.Ordered >= m.Missing ? "being made" : m.Ordered > 0 ? $"{(double)m.Ordered:0.##} being made" : "")).ToList(),
             missing.Any(m => m.Ordered < m.Missing), _now < unit.MessageUntil ? unit.Message : null);
     }
@@ -97,11 +100,11 @@ internal static partial class Repairer
         AddWork(lines, "Working on: ", unit.Active.Where(j => !j.Grind));
         AddWork(lines, "Grinding: ", unit.Active.Where(j => j.Grind));
         if (unit.Damaged > 0)
-            lines.Add($"To repair or finish: {unit.Damaged}");
+            lines.Add(StatusView.ToRepair + unit.Damaged);
         if (unit.Projected > 0)
-            lines.Add($"Projected blocks left: {unit.Projected}");
+            lines.Add(StatusView.ToBuild + unit.Projected);
         if (unit.ToGrind > 0)
-            lines.Add($"To grind down: {unit.ToGrind}");
+            lines.Add(StatusView.ToGrind + unit.ToGrind);
         if (unit.Full && unit.ToGrind > 0)
             lines.Add("Grinding is paused: this welder is full" + (settings.Push ? " and there is no room in connected storage." : "."));
         var waiting = unit.Setbacks.Values.Select(b => b.Waiting).OfType<CubeBlockDefinition>().Select(NameOf).Distinct().ToList();

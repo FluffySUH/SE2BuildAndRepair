@@ -132,6 +132,8 @@ internal sealed record WelderSettings
         return (match.Success && !match.Groups["off"].Success, settings);
     }
 
+    public static string NameWithoutTag(string name) => Tag.Replace(name, "").Trim();
+
     /// <summary>The name with its tag replaced. Everything else in it stays as it is.</summary>
     public static string Write(string? name, bool on, WelderSettings settings, float defaultRange)
     {

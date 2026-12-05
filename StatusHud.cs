@@ -11,6 +11,11 @@ namespace SE2BuildAndRepair;
 /// <summary>What one build and repair welder is doing. Plain data, so any thread may build it.</summary>
 internal sealed record StatusView(string Title, IReadOnlyList<string> Lines)
 {
+    public const string ToRepair = "To repair or finish: ", ToBuild = "Projected blocks left: ", ToGrind = "To grind down: ";
+
+    /// <summary>Whether a line only says how much work there is.</summary>
+    public static bool IsCount(string line) => new[] { ToRepair, ToBuild, ToGrind }.Any(x => line.StartsWith(x, StringComparison.Ordinal));
+
     public bool SameAs(StatusView? other) => other != null && Title == other.Title && Lines.SequenceEqual(other.Lines);
 }
 
