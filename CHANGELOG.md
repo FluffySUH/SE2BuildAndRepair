@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- New settings window with a solid background, pages on the left, switches, sliders and a picture of the
+  work area. It opens from **Open settings** in the welder's control panel section.
+- The old settings in the control panel are still there: press **Use the old panel**.
+- The overview shows how many blocks are left to repair, build and grind, and what the welder is doing.
+- Resetting the settings asks first.
+
 ## 0.1.0
 
 First version, built for Space Engineers 2 4.0.0.3169.

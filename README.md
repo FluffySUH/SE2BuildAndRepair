@@ -9,20 +9,22 @@ finishes and builds the blocks around it by itself, with parts from its conveyor
 ## How to use it
 
 1. Place a Welder block and connect it to your conveyor network and power.
-2. Select it in the terminal's control panel. Below its settings, switch on
-   **Use as build and repair system**.
+2. Select it in the terminal's control panel. Below its settings, press **Open settings** and then
+   **Turn on**.
 3. Set the welder's **Mode selection** to On.
 
 Look at the welder from close by to see what it is working on, what is left and which parts are missing.
 
-Every welder has its own settings, in tabs below the switch:
+Every welder has its own settings. **Open settings** shows them in a window of their own, with these pages.
+If you prefer them in the control panel itself, press **Use the old panel**. It has the same settings in tabs,
+and **Use the new window** switches back until the game is closed.
 
-| Tab | What is there |
+| Page | What is there |
 |---|---|
-| Status | What it is doing and every missing component: what the work still needs and isn't in the welder or in connected storage. **Send to be built** queues those on the connected crafting machines. What is already being made isn't ordered twice. |
-| Area | The box it works in: reach in each direction, how far it is moved away from the welder, and a switch that shows it in the world |
-| Work | Weld or grind first, or only one of them. Weld completely, until blocks work, or only place projected blocks. Look everywhere in the area or only on its own ship. A paint colour to leave alone. |
-| Grind | What to grind down: a paint colour, and grids that are neutral, hostile or have no owner |
+| Overview | What it is doing and every missing component: what the work still needs and isn't in the welder or in connected storage. **Send to be built** queues those on the connected crafting machines. What is already being made isn't ordered twice. |
+| Work area | The box it works in: reach in each direction, how far it is moved away from the welder, and a switch that shows it in the world |
+| Welding | Weld or grind first, or only one of them. Weld completely, until blocks work, or only place projected blocks. Look everywhere in the area or only on its own ship. A paint colour to leave alone. |
+| Grinding | What to grind down: a paint colour, and grids that are neutral, hostile or have no owner |
 | Items | Collecting loose items and emptying the welder into storage |
 | Priority | Which kinds of block are welded first, and which aren't welded at all |
 
@@ -54,7 +56,7 @@ the plugin. Changes work right away, without restarting.
 | `DefaultRange` | 50 | Range in metres of a welder that has no settings yet |
 | `Speed` | 1 | Welding and grinding speed compared with the normal blocks |
 | `BlocksAtOnce` | 4 | Blocks one welder works on at the same time |
-| `PanelScale` | 1.4 | Size of the text and buttons in the control panel |
+| `PanelScale` | 1.4 | Size of the text and buttons in the old control panel section |
 | `BuildProjections` | true | Off: no welder builds projected blocks |
 
 ## Before you run it

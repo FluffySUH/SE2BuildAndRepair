@@ -2,7 +2,7 @@
 #   SE2BuildAndRepair.dll, 0Harmony.dll, launch.cmd (double-click), launch.ps1, find-game.ps1, README.md, 0Harmony-LICENSE.txt,
 #   built-for.txt (the game build it was compiled against - the launcher won't pick an older one)
 # Output: dist\SE2BuildAndRepair_v<version>.zip
-param([string]$Version = "0.1.0")
+param([string]$Version = "0.2.0")
 $ErrorActionPreference = "Stop"
 $repo = $PSScriptRoot
 $name = "SE2BuildAndRepair"
